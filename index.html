@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>الخوارزميات و Shorthand البرمجية - دليل تفاعلي</title>
+    <title>الخوارزميات بالبلدي - دليل تفاعلي مبسط</title>
     <style>
         :root {
             --bg-canvas: #0c0703;
@@ -35,7 +35,6 @@
             overflow: hidden;
         }
 
-        /* Top Progress Indicator */
         .progress-container {
             width: 100%;
             height: 6px;
@@ -51,7 +50,6 @@
             transition: width 0.3s ease;
         }
 
-        /* Main Carousel Frame */
         .carousel-frame {
             flex: 1;
             position: relative;
@@ -82,7 +80,6 @@
             transform: scale(1);
         }
 
-        /* Structural Layouts */
         .slide-title {
             color: var(--text-title);
             font-size: 2rem;
@@ -97,7 +94,7 @@
             grid-template-columns: 1fr 1fr;
             gap: 30px;
             flex: 1;
-            min-height: 0; /* allows inner scrolling if absolutely necessary, but content fits */
+            min-height: 0;
         }
 
         .panel {
@@ -117,7 +114,6 @@
             text-align: center;
         }
 
-        /* Phase 1 & 2 Custom UI Components */
         .trigger-btn {
             background-color: transparent;
             border: 2px dashed var(--accent-orange);
@@ -192,7 +188,6 @@
             font-size: 1.1rem;
         }
 
-        /* Phase 3 Trace & Step UI */
         .trace-controls {
             margin-bottom: 16px;
             display: flex;
@@ -289,7 +284,6 @@
             font-size: 1rem;
         }
 
-        /* Phase 4 Quiz Component */
         .quiz-container {
             width: 100%;
             max-width: 800px;
@@ -362,7 +356,6 @@
             border: 1px solid rgba(239, 68, 68, 0.2);
         }
 
-        /* Bottom Nav Frame */
         .nav-frame {
             height: 80px;
             background-color: #130a04;
@@ -418,14 +411,13 @@
             box-shadow: 0 0 6px var(--accent-glow);
         }
 
-        /* Utilities */
         .text-accent { color: var(--accent-orange); }
         .m-b-20 { margin-bottom: 20px; }
+        .m-t-20 { margin-top: 20px; }
         .line-h-18 { line-height: 1.8; }
         
-        /* Flowchart SVG specific items */
         .flow-node { fill: #1a0f07; stroke: #f97316; stroke-width: 2; }
-        .flow-text { fill: #fdf8f5; font-size: 12px; font-family: sans-serif; text-anchor: middle; }
+        .flow-text { fill: #fdf8f5; font-size: 13px; font-family: sans-serif; text-anchor: middle; }
         .flow-line { stroke: #bc987e; stroke-width: 2; fill: none; }
     </style>
 </head>
@@ -438,75 +430,74 @@
     <div class="carousel-frame" id="carouselFrame">
         
         <div class="slide active" id="slide-0">
-            <h2 class="slide-title">مفهوم الخوارزمية الجوهري</h2>
+            <h2 class="slide-title">يعني إيه خوارزمية أصلاً؟</h2>
             <div class="split-layout">
                 <div class="panel panel-center">
-                    <button class="trigger-btn" id="p1-trigger" onclick="revealDefinition()">اكتشف التعريف الدقيق</button>
+                    <button class="trigger-btn" id="p1-trigger" onclick="revealDefinition()">بسطهالي واشرحلي هنا</button>
                     <div class="reveal-box m-t-20" id="p1-reveal">
-                        <p class="definition-text">الخوارزمية هي مجموعة من الخطوات المنطقية والمتسلسلة لحل مشكلة معينة.</p>
-                        <p class="line-h-18">تتميز هذه البنية بإمكانية تمثيلها وصياغتها عبر عدة قوالب قياسية: الشفرة الوصفية (Pseudo-code)، المخططات الانسيابية (Flowcharts)، أو حتى كتابتها مباشرة بلغات البرمجة الفعلية.</p>
+                        <p class="definition-text">الخوارزمية هي شوية خطوات ورا بعض ومنظمة عشان تحل مشكلة معينة.</p>
+                        <p class="line-h-18">زي وصفة الطبخ بالظبط! عشان تطلع الأكلة صح، بتعمل خطوات مرتبة. الخطوات دي نقدر نرسمها في شكل خريطة، أو نكتبها بكلام بسيط، أو نحولها لكود برمجة حقيقي.</p>
                     </div>
                 </div>
                 <div class="panel panel-center">
                     <svg width="300" height="300" viewBox="0 0 400 400">
                         <rect x="130" y="20" width="140" height="50" rx="25" class="flow-node" />
-                        <text x="200" y="50" class="flow-text">البداية</text>
+                        <text x="200" y="52" class="flow-text">البداية</text>
                         <line x1="200" y1="70" x2="200" y2="120" class="flow-line" />
                         <rect x="110" y="120" width="180" height="60" class="flow-node" />
-                        <text x="200" y="155" class="flow-text">تنفيذ خطوات متسلسلة</text>
+                        <text x="200" y="155" class="flow-text">خطوة ورا خطوة بالترتيب</text>
                         <line x1="200" y1="180" x2="200" y2="230" class="flow-line" />
                         <polygon points="200,230 290,270 200,310 110,270" class="flow-node" />
-                        <text x="200" y="275" class="flow-text">تحقق الشرط؟</text>
+                        <text x="200" y="275" class="flow-text">الحاجة صح؟</text>
                     </svg>
                 </div>
             </div>
         </div>
 
         <div class="slide" id="slide-1">
-            <h2 class="slide-title">العصف الذهني والأنظمة الواقعية</h2>
+            <h2 class="slide-title">بنشوفها فين في حياتنا؟</h2>
             <div class="panel" style="justify-content: flex-start; flex:1;">
-                <p class="m-b-20 line-h-18">قبل الشروع في كتابة أي سطر برمي معقد، يتعين على المهندسين التفكير في البناء المنطقي التجريدي للمشكلة لتجنب الأخطاء الهيكلية. تأمل الأنظمة التالية:</p>
+                <p class="m-b-20 line-h-18">قبل ما نفتح الكمبيوتر ونكتب كود معقد، بنفكر الأول بالمنطق والترتيب. بص على الأمثلة دي في البرامج اللي بتستخدمها كل يوم:</p>
                 <div class="brainstorm-grid">
                     <div class="brainstorm-card">
-                        <h4>توجيه مركبات التوصيل</h4>
-                        <p>تحديد أقصر مسار جيو-مكاني بناءً على حساب الكثافة المرورية الحالية والمسافات المتاحة لكل مركبة.</p>
+                        <h4>تطبيقات التوصيل</h4>
+                        <p>البرنامج بيحسب أثرع وأقصر طريق للمندوب بناءً على الزحمة والمسافة قبل ما يتحرك.</p>
                     </div>
                     <div class="brainstorm-card">
                         <h4>حساب سلة المشتريات</h4>
-                        <p>تجميع قيم المنتجات، تطبيق نسب الخصم المئوية، ثم إضافة الضرائب المحلية بشكل متتابع دقيق.</p>
+                        <p>بيجمع تمن الحاجات اللي اشتريتها، يخصم الكوبون لو موجود، وبعدين يضيف ضريبة التوصيل.</p>
                     </div>
                     <div class="brainstorm-card">
-                        <h4>التحقق من كلمة المرور</h4>
-                        <p>مقارنة المدخلات بالشروط الأساسية (عدد الخانات، المحارف الخاصة) قبل مطابقتها مع قاعدة البيانات.</p>
+                        <h4>قفل وفتح الموبايل</h4>
+                        <p>بيشوف الباسورد اللي كتبتها، لو طلعت صح يفتح الموبايل، لو غلط يقولك جرب تاني.</p>
                     </div>
                 </div>
             </div>
         </div>
 
         <div class="slide" id="slide-2">
-            <h2 class="slide-title">مفهوم الشفرة الوصفية (Pseudo-code)</h2>
+            <h2 class="slide-title">إيه هي الشفرة الوصفية (Pseudo-code)؟</h2>
             <div class="split-layout">
                 <div class="panel">
-                    <p class="line-h-18 m-b-20">الشفرة الوصفية هي لغة وسيطة غير قابلة للتنفيذ المباشر بواسطة الحاسوب. تعمل كجسر ناقل للأفكار، حيث تحول المنطق البشري التجريدي إلى كتل هيكلية منظمة.</p>
-                    <p class="line-h-18">تعتمد الشفرة الوصفية على كلمات مفتاحية قياسية ومنتظمة لتوضيح البداية والنهاية، العمليات الحسابية، وعمليات الإدخال والإخراج دون التقيد الصارم بقواعد بناء الجمل الحساسة (Syntax) الخاصة بلغات البرمجة.</p>
+                    <p class="line-h-18 m-b-20">دي طريقة بنكتب بيها خطوات الحل بكلام بسيط يفهمه أي إنسان، من غير ما نوجع دماغنا بقواعد البرمجة الصعبة زي الفاصلة والنقطة والأقواس.</p>
+                    <p class="line-h-18">الهدف منها إننا نرتب أفكارنا على الورق الأول، ونشوف المدخلات هتروح فين، والحسبة هتتحسب إزاي، والنتيجة هتطلع إمتى.</p>
                 </div>
                 <div class="panel">
-                    <h4 class="text-accent m-b-20">الكلمات المفتاحية الهيكلية الشائعة:</h4>
+                    <h4 class="text-accent m-b-20">أهم كلمات بنستخدمها عشان ننظم كلامنا:</h4>
                     <div class="keyword-badge-container">
-                        <div class="keyword-badge">START</div>
-                        <div class="keyword-badge">READ</div>
-                        <div class="keyword-badge">PROCESS</div>
-                        <div class="keyword-badge">CALCULATE</div>
-                        <div class="keyword-badge">IF / ELSE</div>
-                        <div class="keyword-badge">WHILE</div>
-                        <div class="keyword-badge">PRINT</div>
-                        <div class="keyword-badge">END</div>
+                        <div class="keyword-badge">START (البداية)</div>
+                        <div class="keyword-badge">READ (هات البيانات)</div>
+                        <div class="keyword-badge">CALCULATE (احسب)</div>
+                        <div class="keyword-badge">IF / ELSE (لو.. وإلا)</div>
+                        <div class="keyword-badge">WHILE (طول ما)</div>
+                        <div class="keyword-badge">PRINT (اطبع النتيجة)</div>
+                        <div class="keyword-badge">END (النهاية)</div>
                     </div>
                 </div>
             </div>
         </div>
 
-        </div>
+    </div>
 
     <div class="nav-frame">
         <button class="nav-btn" id="prevBtn" onclick="moveSlide(-1)" disabled>السابق</button>
@@ -515,55 +506,54 @@
     </div>
 
     <script>
-        // 20 Graduated Examples Dataset
         const examplesData = [
             {
-                title: "المثال 1: جمع عددين بسيطين",
+                title: "المثال 1: جمع رقمين مع بعض",
                 code: ["START", "READ num1", "READ num2", "CALCULATE sum = num1 + num2", "PRINT sum", "END"],
                 tracker: { "num1": 12, "num2": 8, "sum": 20 }
             },
             {
-                title: "المثال 2: حساب متوسط ثلاثة أعداد",
+                title: "المثال 2: حساب المتوسط لثلاثة أرقام",
                 code: ["START", "READ a, b, c", "CALCULATE avg = (a + b + c) / 3", "PRINT avg", "END"],
                 tracker: { "a": 10, "b": 20, "c": 30, "avg": 20 }
             },
             {
-                title: "المثال 3: التحقق من نتيجة الطالب ناجح/راسب",
+                title: "المثال 3: نتيجة الطالب (ناجح ولا راسب؟)",
                 code: ["START", "READ grade", "IF grade >= 50 THEN", "  PRINT 'ناجح'", "ELSE", "  PRINT 'راسب'", "ENDIF", "END"],
                 tracker: { "grade": 75, "output": "'ناجح'" }
             },
             {
-                title: "المثال 4: تحويل درجة الحرارة من مئوي إلى فهرنهايت",
+                title: "المثال 4: تحويل الحرارة من مئوي لـ فهرنهايت",
                 code: ["START", "READ celsius", "CALCULATE fahr = (celsius * 9/5) + 32", "PRINT fahr", "END"],
                 tracker: { "celsius": 100, "fahr": 212 }
             },
             {
-                title: "المثال 5: فحص العدد هل هو زوجي أم فردي",
+                title: "المثال 5: فحص الرقم (زوجي ولا فردي؟)",
                 code: ["START", "READ n", "IF n % 2 == 0 THEN", "  PRINT 'زوجي'", "ELSE", "  PRINT 'فردي'", "ENDIF", "END"],
                 tracker: { "n": 7, "output": "'فردي'" }
             },
             {
-                title: "المثال 6: تحويل العملة من دولار إلى ريال",
+                title: "المثال 6: تحويل الفلوس من دولار لـ ريال",
                 code: ["START", "READ usd", "CALCULATE sar = usd * 3.75", "PRINT sar", "END"],
                 tracker: { "usd": 20, "sar": 75 }
             },
             {
-                title: "المثال 7: طباعة الأعداد من 1 إلى 5 باستخدام التكرار",
+                title: "المثال 7: طباعة الأرقام من 1 لـ 5 ورا بعض",
                 code: ["START", "SET counter = 1", "WHILE counter <= 5", "  PRINT counter", "  INCREMENT counter by 1", "ENDWHILE", "END"],
                 tracker: { "counter": 6, "printed": "1, 2, 3, 4, 5" }
             },
             {
-                title: "المثال 8: العد التنازلي التنازلي لملف إطلاق",
+                title: "المثال 8: عد تنازلي لضرب صاروخ",
                 code: ["START", "SET timer = 3", "WHILE timer > 0", "  PRINT timer", "  DECREMENT timer by 1", "ENDWHILE", "PRINT 'انطلاق'", "END"],
                 tracker: { "timer": 0, "output": "'انطلاق'" }
             },
             {
-                title: "المثال 9: إيجاد العدد الأكبر بين قيمتين",
+                title: "المثال 9: مين الرقم الأكبر بين اتنين؟",
                 code: ["START", "READ x, y", "IF x > y THEN", "  PRINT x", "ELSE", "  PRINT y", "ENDIF", "END"],
                 tracker: { "x": 45, "y": 89, "printed": 89 }
             },
             {
-                title: "المثال 10: التحقق من أهلية العمر للتسجيل",
+                title: "المثال 10: ينفع يسجل في الموقع حسب عمره؟",
                 code: ["START", "READ age", "IF age >= 18 THEN", "  PRINT 'مقبول'", "ELSE", "  PRINT 'مرفوض'", "ENDIF", "END"],
                 tracker: { "age": 16, "output": "'مرفوض'" }
             },
@@ -573,22 +563,22 @@
                 tracker: { "length": 5, "width": 4, "area": 20 }
             },
             {
-                title: "المثال 12: حساب قيمة الخصم لمتجر رقمي",
+                title: "المثال 12: حساب الخصم في محل (لو شاري بمبلغ كبير)",
                 code: ["START", "READ total", "IF total > 100 THEN", "  CALCULATE final = total * 0.9", "ELSE", "  CALCULATE final = total", "ENDIF", "PRINT final", "END"],
                 tracker: { "total": 150, "final": 135 }
             },
             {
-                title: "المثال 13: مضاعفة العدد حتى يتجاوز المئة",
+                title: "المثال 13: مضاعفة الرقم لحد ما يعدي الـ 100",
                 code: ["START", "READ val", "WHILE val <= 100", "  CALCULATE val = val * 2", "ENDWHILE", "PRINT val", "END"],
                 tracker: { "val": 128 }
             },
             {
-                title: "المثال 14: التحقق من قيمة سالبة أو موجبة",
+                title: "المثال 14: الرقم ده موجب ولا سالب ولا صفر؟",
                 code: ["START", "READ num", "IF num > 0 THEN", "  PRINT 'موجب'", "ELSE IF num < 0 THEN", "  PRINT 'سالب'", "ELSE", "  PRINT 'صفر'", "ENDIF", "END"],
                 tracker: { "num": -5, "output": "'سالب'" }
             },
             {
-                title: "المثال 15: مساحة الدائرة نصف القطر معلوم",
+                title: "المثال 15: حساب مساحة الدائرة",
                 code: ["START", "READ r", "CALCULATE area = 3.14 * r * r", "PRINT area", "END"],
                 tracker: { "r": 10, "area": 314 }
             },
@@ -598,88 +588,87 @@
                 tracker: { "i": 4, "fact": 6 }
             },
             {
-                title: "المثال 17: التحقق من تطابق كلمتي مرور",
+                title: "المثال 17: هل الباسورد متطابقة؟",
                 code: ["START", "READ pass1, pass2", "IF pass1 == pass2 THEN", "  PRINT 'متطابق'", "ELSE", "  PRINT 'خطأ'", "ENDIF", "END"],
                 tracker: { "pass1": "'A12'", "pass2": "'B34'", "output": "'خطأ'" }
             },
             {
-                title: "المثال 18: حساب تكلفة شحن الطرود بالوزن",
+                title: "المثال 18: حساب تكلفة الشحن حسب الوزن",
                 code: ["START", "READ weight", "IF weight <= 5 THEN", "  SET cost = 20", "ELSE", "  SET cost = 20 + (weight - 5) * 4", "ENDIF", "PRINT cost", "END"],
                 tracker: { "weight": 7, "cost": 28 }
             },
             {
-                title: "المثال 19: فحص قفز السنة الكبيسة مبسط",
+                title: "المثال 19: فحص السنة كبيسة ولا بسيطة",
                 code: ["START", "READ year", "IF year % 4 == 0 THEN", "  PRINT 'كبيسة'", "ELSE", "  PRINT 'بسيطة'", "ENDIF", "END"],
                 tracker: { "year": 2024, "output": "'كبيسة'" }
             },
             {
-                title: "المثال 20: إطلاق تنبيه في حال تجاوز درجة الغليان",
+                title: "المثال 20: إطلاق جرس إنذار لو المية غليت",
                 code: ["START", "READ temp", "IF temp >= 100 THEN", "  PRINT 'تنبيه: غليان'", "ENDIF", "END"],
                 tracker: { "temp": 105, "output": "'تنبيه: غليان'" }
             }
         ];
 
-        // Quiz Dataset
         const quizData = [
             {
-                q: "ما هو الهدف الأساسي من كتابة الشفرة الوصفية (Pseudo-code) قبل البرمجة الفعليه؟",
+                q: "احنا بنكتب الشفرة الوصفية (Pseudo-code) دي ليه أصلاً؟",
                 options: [
-                    "تفسير الأكواد مباشرة للآلة لتوليد برمجيات سريعة",
-                    "ترتيب المنطق الفكري وخطوات الحل هندسياً دون تعقيدات بناء الجمل البرمجية",
-                    "تحديد نوع الذاكرة العشوائية المستهلكة في الحاسب الآلي"
+                    "عشان الكمبيوتر يفهمها ويشغلها بسرعة ومن غير تفكير",
+                    "عشان نرتب أفكارنا وخطوات الحل بكلام بسيط قبل ما ندخل في عك الأكواد",
+                    "عشان نحدد حجم الرامات اللي الموبايل محتاجها"
                 ],
                 correct: 1,
-                feedback: "صحيح! الشفرة الوصفية تركز بالكامل على صياغة المنطق البشري وتتبع الخطوات بسلاسة دون الانشغال بالقواعد الصارمة للغات البرمجة."
+                feedback: "الله ينور! الفكرة كلها إننا بنرتب عقلنا الأول بكلام عادي ومنظم، والبرمجة الحقيقية بتيجي بعدين."
             },
             {
-                q: "الكلمة المفتاحية READ في لغة الشفرة الوصفية تعبر عن أي مرحلة هيكلية؟",
+                q: "لما تلمح كلمة READ في خطوات الحل، دي معناها إيه بالبلدي؟",
                 options: [
-                    "مرحلة معالجة البيانات الحسابية التراكمية",
-                    "مرحلة إخراج وعرض النتائج النهائية للمستخدم",
-                    "مرحلة استقبال المدخلات وتغذية المتغيرات بالبيانات"
+                    "يعني البرنامج بيعمل حسبة رياضية معقدة",
+                    "يعني بنعرض النتيجة النهائية للمستخدم على الشاشة",
+                    "يعني بناخد بيانات أو أرقام من المستخدم عشان نشتغل عليها"
                 ],
                 correct: 2,
-                feedback: "بالتأكيد! الكلمة المفتاحية READ أو INPUT تستخدم لاستقبال البيانات المدخلة وتجهيزها للمعالجة."
+                feedback: "مظبوط! READ أو INPUT يعني بنستقبل البيانات اللي هندخلها في الحسبة."
             },
             {
-                q: "إذا كانت قيمة المتغير X تساوي 15، فماذا ستكون نتيجة المسار المنطقي التالي: IF X > 20 THEN PRINT 'أ' ELSE PRINT 'ب'؟",
+                q: "لو عندنا متغير X قيمته 15، وجينا في الخطوات قلنا: لو X أكبر من 20 اطبع 'أ' وإلا اطبع 'ب'.. إيه اللي هيتطبع؟",
                 options: [
-                    "سيتم طباعة الخيار 'أ'",
-                    "سيتم طباعة الخيار 'ب'",
-                    "لن يتم طباعة أي شيء وسينهار البرنامج"
+                    "هيطبع 'أ'",
+                    "هيطبع 'ب'",
+                    "البرنامج هيقفل ويجيب شاشة سودا"
                 ],
                 correct: 1,
-                feedback: "صحيح، بما أن الشرط 15 > 20 غير محقق (False)، فإن التدفق ينتقل تلقائياً إلى كتلة ELSE وينفذ الأمر الملحق بها."
+                feedback: "صح جداً، بما إن الـ 15 مش أكبر من 20، يبقى هيفوت أول أمر ويروح عل طول للي بعد (إلا) ويطبع 'ب'."
             },
             {
-                q: "ما هي الوظيفة الأساسية لحلقة التكرار WHILE في البناء الخوارزمي؟",
+                q: "حلقة التكرار WHILE دي لازمتها إيه في الدنيا؟",
                 options: [
-                    "استمرار تنفيذ مجموعة من الأوامر طالما كان الشرط المحدد صحيحاً",
-                    "إنهاء البرنامج فوراً لتوفير موارد المعالج",
-                    "التحقق من صحة البريد الإلكتروني المدخل"
+                    "بتفضل تكرر الخطوات اللي جواها طول ما الشرط لسه متحقق وصح",
+                    "بتقفل البرنامج فجأة عشان توفر بطارية الموبايل",
+                    "بتصلح الشاشة لو مكسورة"
                 ],
                 correct: 0,
-                feedback: "رائع! حلقة WHILE تضمن استمرارية الدوران البرمجي وتكرار الأوامر طالما ظل الشرط المرفق يعطي قيمة صحيحة."
+                feedback: "عاش! طول ما الشرط شغال تمام، الحلقة هتفضل تلف وتكرر نفس الخطوات."
             },
             {
-                q: "أي من الكلمات التالية لا تعتبر من الكلمات القياسية المعتادة في صياغة الشفرة الوصفية؟",
+                q: "أي كلمة من دول ملهاش أي علاقة بالكلمات الأساسية المنظمة للشفرة الوصفية؟",
                 options: [
                     "CALCULATE",
-                    "DOWNLOAD_CHROME_BROWSER",
+                    "DOWNLOAD_TIKTOK_VIDEO",
                     "PRINT"
                 ],
                 correct: 1,
-                feedback: "دقيق للغاية. الشفرة الوصفية تستخدم كلمات عامة تعكس العمليات المنطقية البسيطة والأساسية فقط، وليس الأوامر التطبيقية الفرعية."
+                feedback: "تمام كده. الشفرة الوصفية بتاعة منطق عام وحسابات أساسية، ملهاش دعوة بأوامر التطبيقات الفرعية."
             },
             {
-                q: "في البناء المتسلسل (START -> READ -> PROCESS -> PRINT -> END)، ماذا يحدث لو قمنا بوضع خطوة PRINT قبل خطوة PROCESS؟",
+                q: "لو جينا في الترتيب وطبعنا النتيجة (PRINT) قبل ما نحسب الحسبة أصلاً (PROCESS)، إيه اللي هيحصل؟",
                 options: [
-                    "ستطبع النتائج بشكل صحيح دون أي فارق منطقي",
-                    "ستتم طباعة بيانات غير محدثة أو فارغة لأن المعالجة لم تتم بعد",
-                    "يتحول الكمبيوتر تلقائياً لإصلاح الترتيب بشكل آلي"
+                    "النتيجة هتطلع صحيحة برضه والكمبيوتر هيتصرف",
+                    "النتيجة هتطلع غلط أو فاضية لأننا لسه محسبناش حاجة اصلاً",
+                    "الكمبيوتر هيشتمنا"
                 ],
                 correct: 1,
-                feedback: "ممتاز! ترتيب الخطوات منطقي تراكمي، طباعة المخرجات قبل معالجتها ينتج عنه بيانات غير صحيحة أو منعدمة القيمة."
+                feedback: "بالظبط! الخطوات لازم تمشي بالترتيب التراكمي: تجيب البيانات ➡️ تحسبها ➡️ تطبع النتيجة."
             }
         ];
 
@@ -687,26 +676,18 @@
         const totalSlidesCount = 3 + examplesData.length + quizData.length;
         const carouselFrame = document.getElementById('carouselFrame');
         const dotsContainer = document.getElementById('dotsContainer');
-
-        // Step tracker status for each example slide
         let exampleTraces = {};
 
-        // Build HTML for Dynamic Slides
         function buildPresentation() {
-            // Build 20 Interactive Example Slides
             examplesData.forEach((ex, idx) => {
                 const slideId = 3 + idx;
-                exampleTraces[slideId] = {
-                    currentLine: -1,
-                    totalLines: ex.code.length
-                };
+                exampleTraces[slideId] = { currentLine: -1, totalLines: ex.code.length };
 
                 const slide = document.createElement('div');
                 slide.className = 'slide';
                 slide.id = `slide-${slideId}`;
 
                 let codeLinesHtml = ex.code.map((line, lIdx) => `<div class="code-line" id="line-${slideId}-${lIdx}">${line}</div>`).join('');
-
                 let trackerRowsHtml = Object.entries(ex.tracker).map(([key, value]) => `
                     <div>${key}:</div>
                     <div id="tracker-${slideId}-${key}" style="color: #fff; font-weight: bold;">-</div>
@@ -717,8 +698,8 @@
                     <div class="split-layout">
                         <div class="panel" style="justify-content: flex-start;">
                             <div class="trace-controls">
-                                <button class="control-btn" id="trace-btn-${slideId}" onclick="traceNextStep(${slideId})">تتبع الخطوات التالية</button>
-                                <button class="control-btn" style="background:#381e0e; color:#bc987e;" onclick="resetTrace(${slideId})">إعادة ضبط</button>
+                                <button class="control-btn" id="trace-btn-${slideId}" onclick="traceNextStep(${slideId})">تتبع الخطوة الجاية</button>
+                                <button class="control-btn" style="background:#381e0e; color:#bc987e;" onclick="resetTrace(${slideId})">ابدأ من الأول</button>
                             </div>
                             <div class="code-panel">
                                 ${codeLinesHtml}
@@ -726,11 +707,11 @@
                         </div>
                         <div class="panel visualization-panel">
                             <div style="text-align: center; margin-bottom: 20px;">
-                                <h4 class="text-accent m-b-20">المحاكاة المنطقية للآلة</h4>
-                                <p class="line-h-18">اضغط على زر التتبع لمراقبة كيفية تجميع لغز الحل منطقياً من الأعلى إلى الأسفل.</p>
+                                <h4 class="text-accent m-b-20">شاشة مراقبة عقل الآلة</h4>
+                                <p class="line-h-18">دوس على زرار التتبع عشان تشوف الكمبيوتر بينفذ سطر سطر إزاي بالترتيب ومن فوق لتحت.</p>
                             </div>
                             <div class="live-tracker">
-                                <div class="live-tracker-title">مسجل قيم المتغيرات الحية</div>
+                                <div class="live-tracker-title">قيم المتغيرات الحالية في الذاكرة</div>
                                 <div class="tracker-grid">
                                     ${trackerRowsHtml}
                                 </div>
@@ -741,7 +722,6 @@
                 carouselFrame.appendChild(slide);
             });
 
-            // Build Quiz Slides
             quizData.forEach((quiz, idx) => {
                 const slideId = 3 + examplesData.length + idx;
                 const slide = document.createElement('div');
@@ -753,7 +733,7 @@
                 `).join('');
 
                 slide.innerHTML = `
-                    <h2 class="slide-title">الاختبار التقييمي: السؤال ${idx + 1}</h2>
+                    <h2 class="slide-title">سؤال سريع: (سؤال ${idx + 1} من 6)</h2>
                     <div class="panel quiz-container">
                         <div class="question-text">${quiz.q}</div>
                         <div class="options-grid">
@@ -765,7 +745,6 @@
                 carouselFrame.appendChild(slide);
             });
 
-            // Build Indicator Dots
             for (let i = 0; i < totalSlidesCount; i++) {
                 const dot = document.createElement('div');
                 dot.className = `dot ${i === 0 ? 'active' : ''}`;
@@ -777,7 +756,6 @@
             updateNavigationUI();
         }
 
-        // Navigation Logic
         function moveSlide(direction) {
             let target = currentSlideIndex + direction;
             if (target >= 0 && target < totalSlidesCount) {
@@ -794,7 +772,6 @@
             document.getElementById(`slide-${currentSlideIndex}`).classList.add('active');
             document.getElementById(`dot-${currentSlideIndex}`).classList.add('active');
 
-            // Scroll indicator dot into view inside its container smoothly
             const targetDot = document.getElementById(`dot-${currentSlideIndex}`);
             dotsContainer.scrollTo({
                 left: targetDot.offsetLeft - dotsContainer.offsetWidth / 2,
@@ -808,24 +785,20 @@
             document.getElementById('prevBtn').disabled = (currentSlideIndex === 0);
             document.getElementById('nextBtn').disabled = (currentSlideIndex === totalSlidesCount - 1);
             
-            // Update progress bar
             const progressPercent = (currentSlideIndex / (totalSlidesCount - 1)) * 100;
             document.getElementById('progressBar').style.width = `${progressPercent}%`;
         }
 
-        // Slide 1 Custom Trigger Reveal
         function revealDefinition() {
             document.getElementById('p1-reveal').classList.add('visible');
             document.getElementById('p1-trigger').style.display = 'none';
         }
 
-        // Trace Mechanism for Phase 3
         function traceNextStep(slideId) {
             let trace = exampleTraces[slideId];
             let exData = examplesData[slideId - 3];
 
             if (trace.currentLine < trace.totalLines - 1) {
-                // Remove active class from previous line, keep revealed state
                 if (trace.currentLine >= 0) {
                     let prevLine = document.getElementById(`line-${slideId}-${trace.currentLine}`);
                     prevLine.classList.remove('active-line');
@@ -836,15 +809,12 @@
                 let currLineObj = document.getElementById(`line-${slideId}-${trace.currentLine}`);
                 currLineObj.classList.add('active-line');
 
-                // Simulate variable population conditionally as trace moves deep
-                // Parse lines to match variable updates in the mockup tool
                 let lineText = exData.code[trace.currentLine].trim();
                 
                 Object.keys(exData.tracker).forEach(key => {
                     if (lineText.includes(key) || lineText.startsWith('END') || (lineText.startsWith('PRINT') && key === 'output') || (lineText.startsWith('PRINT') && key === 'printed')) {
                         let trackerItem = document.getElementById(`tracker-${slideId}-${key}`);
                         if (trackerItem) {
-                            trackerItem.textDelta = exData.tracker[key];
                             trackerItem.textContent = exData.tracker[key];
                             trackerItem.style.color = 'var(--accent-orange)';
                         }
@@ -878,12 +848,10 @@
             document.getElementById(`trace-btn-${slideId}`).disabled = false;
         }
 
-        // Quiz Engine Logic
         function checkQuizAnswer(slideId, selectedIdx, correctIdx, feedbackTextEncoded) {
             const decodedFeedback = decodeURIComponent(feedbackTextEncoded);
             const feedbackContainer = document.getElementById(`feedback-${slideId}`);
             
-            // Disable all option buttons for this question to prevent multi-selection
             const options = document.querySelectorAll(`[id^="opt-${slideId}-"]`);
             options.forEach(btn => btn.disabled = true);
 
@@ -899,11 +867,10 @@
                 correctBtn.classList.add('correct');
                 
                 feedbackContainer.className = "quiz-feedback incorrect-feed";
-                feedbackContainer.textContent = "إجابة غير دقيقة. " + decodedFeedback;
+                feedbackContainer.textContent = "لأ مش دي بالظبط. " + decodedFeedback;
             }
         }
 
-        // Initialize Application
         window.onload = buildPresentation;
     </script>
 </body>
